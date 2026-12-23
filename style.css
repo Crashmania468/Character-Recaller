@@ -643,3 +643,165 @@ animation: crPopCenter 0.16s cubic-bezier(0.2, 0.85, 0.3, 1);
     border-color: var(--cr-accent, rgb(24, 71, 255));
     background: var(--cr-accent-bg, rgba(98, 160, 234, 0.22));
 }
+
+/* Tabs overflow + Add Lorebook (+) button */
+.cr-tabs {
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.cr-tab {
+    white-space: nowrap;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cr-tab-unpin {
+    font-size: 0.8em;
+    opacity: 0.55;
+    padding: 0 2px;
+    border-radius: 3px;
+}
+
+.cr-tab-unpin:hover {
+    opacity: 1;
+    color: var(--cr-danger, #ff5c5c);
+}
+
+.cr-tab-add {
+    padding: 6px 11px;
+    margin: 4px 0 4px 4px;
+    border-radius: 6px;
+    border: 1px dashed rgba(255, 255, 255, 0.25);
+    background: transparent;
+    color: var(--cr-muted, rgb(176, 176, 176));
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+
+.cr-tab-add:hover {
+    color: #ffffff;
+    border-color: var(--cr-accent, rgb(24, 71, 255));
+    background: var(--cr-accent-bg, rgba(98, 160, 234, 0.14));
+}
+
+.cr-lore-scope-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 14px;
+    background: rgba(0, 0, 0, 0.26);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.8em;
+}
+
+/* Text-only Lorebook Gallery tile (when no custom image is attached) */
+.cr-lore-text-tile {
+    width: 100%;
+    height: 100%;
+    padding: 16px 10px 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.08), rgba(10, 12, 18, 0.96));
+    pointer-events: none;
+}
+
+.cr-gallery-card.is-disabled .cr-lore-text-tile {
+    opacity: 0.48;
+}
+
+.cr-lore-tile-book {
+    font-size: 0.65em;
+    color: var(--cr-muted, rgb(176, 176, 176));
+    margin-bottom: 6px;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cr-lore-tile-title {
+    font-size: 0.92em;
+    font-weight: 700;
+    color: var(--cr-text, #e2e2e6);
+    line-height: 1.25;
+    word-break: break-word;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.cr-lore-list-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4em;
+    color: var(--cr-muted, rgb(176, 176, 176));
+    background: rgba(255, 255, 255, 0.04);
+}
+
+/* Saved Custom Combos in Settings */
+.cr-saved-combo-card {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 9px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.24);
+}
+
+.cr-saved-combo-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Lorebook Picker Modal */
+#cr_lore_picker_modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9045;
+    width: min(460px, 92vw);
+    max-height: 80vh;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: var(--cr-font, system-ui, sans-serif);
+    border-radius: var(--cr-radius, 10px);
+    border: var(--cr-border, 2px solid rgba(255, 255, 255, 0.14));
+    background: rgba(12, 14, 18, 0.98);
+    color: var(--cr-text, #e2e2e6);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.82);
+    backdrop-filter: var(--cr-blur, blur(14px));
+}
+
+#cr_lore_picker_modal.cr-open {
+    display: flex;
+    animation: crPopCenter 0.16s cubic-bezier(0.2, 0.85, 0.3, 1);
+}
+
+.cr-lore-picker-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+}
