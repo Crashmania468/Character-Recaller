@@ -6,10 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
-## [Unreleased] / Known Issues
-
-### Known Issues
-- **`Valid World Info file name is required` client-side toast on message send:** During live generation (`isDryRun = false`), a client-side `toastr.warning` with this message still fires even though virtual entries inject into the prompt accurately (`[WI] Entry <uid> activation successful, adding to prompt`) and zero `/api/worldinfo/*` HTTP requests are made. Likely triggered by a `WORLD_INFO_ACTIVATED` listener or message World Info tracker reading `entry.world === ''`. Needs a `Ctrl+Shift+F` / `toastr.warning` stack trace in DevTools to pinpoint the exact caller.
+### What's included in `v2.4.0`
+1. **Named Custom Combos (up to 10) in `⚙` Settings:**
+   * Create up to **10 named Custom Combos** inside **`⚙ → Saved Custom Combos`** (auto-numbered cleanly like `Custom Combo`, `Custom Combo (2)` if duplicated, with inline rename, delete, and field toggle pills).
+   * Pick any saved combo by name from the **`Default field for {{card::Name}}`**, **`Default Character Placement → Field`**, or any individual **character's `Field` dropdown**—and **`Custom (On the Fly)`** is still right there in the dropdown if you want an ad-hoc combo for a single card.
+   * Also works inline in macros (e.g. `{{cardfield::Amy Rose::Pers + Scen}}` by saved combo name, or `{{cardfield::Amy Rose::pers+scen}}`).
+2. **Silenced `"Valid World Info file name is required"` warnings:**
+   * Hooked `WORLD_INFO_ACTIVATED` at index `0` to strip `_crVirtual` character-card entries (which have `world: ''` and aren't from a real `.json` lorebook) right before third-party message-badge / STscript listeners try to look up their non-existent filename. Prompt injection still runs identically across all 9 positions.
+3. **Read-Only Lorebook Tabs via `+` Button:**
+   * Click **`+`** next to `This Chat | This Scenario | Presets` to pin any SillyTavern Lorebook as its own tab (`📖 Book Name`).
+   * Inside a pinned Lorebook tab, switch **`Target: [This Chat | This Scenario]`** to toggle individual entries for either this chat or the current scenario card (and override in `This Chat` with `↺ Reset` and `Overriding:` source chips, just like character cards!).
+   * Entries show clean title cards by default, or let you attach/upload a **custom portrait image** (and tweak Position/Order/Strategy/Trigger % without modifying your real lorebook file).
+   * Enabled/overridden Lorebook entries also show right alongside active characters in **`This Chat`**, **`This Scenario`**, the **floating badge**, and the **`Active Characters`** popup.
+   * **Active-in-ST failsafe:** If an entry is turned on (`!disable`) in a Lorebook currently active in ST for this chat/scenario (Global, Chat-bound, Scenario primary/extra, or Persona), Character Recaller skips double-injecting it and shows a **3-second warning** telling you to disable it in ST's Lorebooks panel first.
 
 ---
 
