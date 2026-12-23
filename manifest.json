@@ -1,8 +1,9 @@
 {
     "display_name": "Character Recaller",
     "loading_order": 1,
-    "version": "2.3.0",
+    "version": "2.4.0",
     "js": "index.js",
     "css": "style.css",
-    "author": "local"
+    "author": "Crashmania468",
+    "homePage": "https://github.com/Crashmania468/Character-Recaller"
 }
