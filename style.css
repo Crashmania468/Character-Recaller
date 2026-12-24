@@ -805,3 +805,63 @@ animation: crPopCenter 0.16s cubic-bezier(0.2, 0.85, 0.3, 1);
     border: 1px solid rgba(255, 255, 255, 0.08);
     background: rgba(255, 255, 255, 0.03);
 }
+
+/* v2.5.0 fixes & additions */
+#cr_floating_panel,
+#cr_card_popover,
+#cr_preset_editor_modal,
+#cr_lore_picker_modal,
+#cr_inline_dialog {
+    color-scheme: dark;
+}
+
+#cr_floating_panel select optgroup,
+#cr_card_popover select optgroup {
+    background-color: #14161c;
+    color: #9aa0ad;
+    font-style: normal;
+}
+
+/* Prevent duplicate title on text-only Lorebook cards */
+.cr-gallery-card.has-text-tile .cr-gallery-name {
+    display: none;
+}
+
+.cr-lore-img-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.cr-lore-readonly-note {
+    font-size: 0.72em;
+    color: var(--cr-muted, rgb(176, 176, 176));
+    text-align: center;
+    opacity: 0.78;
+}
+
+.cr-emoji-quick-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+}
+
+.cr-emoji-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 1.05em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cr-emoji-btn:hover {
+    border-color: var(--cr-accent, rgb(24, 71, 255));
+    background: var(--cr-accent-bg, rgba(98, 160, 234, 0.18));
+}
