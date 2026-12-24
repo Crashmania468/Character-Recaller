@@ -1,7 +1,7 @@
 {
     "display_name": "Character Recaller",
     "loading_order": 1,
-    "version": "2.4.0",
+    "version": "2.5.0",
     "js": "index.js",
     "css": "style.css",
     "author": "Crashmania468",
