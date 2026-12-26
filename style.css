@@ -865,3 +865,35 @@ animation: crPopCenter 0.16s cubic-bezier(0.2, 0.85, 0.3, 1);
     border-color: var(--cr-accent, rgb(24, 71, 255));
     background: var(--cr-accent-bg, rgba(98, 160, 234, 0.18));
 }
+
+/* Fix off-screen top clipping with UI shell extensions (e.g. RedBird Tools) */
+@keyframes crPopCenter {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+#cr_floating_panel:not(.is-draggable) {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    transform: none !important;
+    max-width: calc(100vw - 12px) !important;
+    max-height: calc(100dvh - 12px) !important;
+}
+
+#cr_inline_dialog,
+#cr_macros_modal,
+#cr_preset_editor_modal,
+#cr_lore_picker_modal {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    transform: none !important;
+    height: fit-content !important;
+    max-height: calc(100dvh - 20px) !important;
+}
+
+.cr-modal-body,
+.cr-macros-body {
+    min-height: 0;
+}
