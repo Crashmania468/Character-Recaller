@@ -412,19 +412,72 @@ function applyTheme() {
     }
 }
 
+function positionFixedPanel() {
+    const $p = $('#cr_floating_panel');
+    if (!$p.length || !$p.hasClass('cr-open') || isDragEnabledNow()) return;
+    const vv = window.visualViewport;
+    const vw = vv ? vv.width : window.innerWidth;
+    const vh = vv ? vv.height : window.innerHeight;
+    const ox = vv ? vv.offsetLeft : 0;
+    const oy = vv ? vv.offsetTop : 0;
+    const expanded = getSettings().panelSize === 'expanded';
+    const isMob = vw <= 640;
+
+    const w = expanded
+        ? Math.round(vw * 0.98)
+        : (isMob ? Math.round(vw * 0.96) : Math.min(940, Math.round(vw * 0.95)));
+    const h = expanded
+        ? Math.round(vh * (isMob ? 0.95 : 0.94))
+        : (isMob ? Math.round(vh * 0.84) : Math.min(760, Math.round(vh * 0.88)));
+
+    const left = Math.round(ox + Math.max(4, (vw - w) / 2));
+    const top = Math.round(oy + Math.max(4, (vh - h) / 2));
+    const st = $p[0].style;
+
+    st.setProperty('position', 'fixed', 'important');
+    st.setProperty('transform', 'none', 'important');
+    st.setProperty('margin', '0', 'important');
+    st.setProperty('right', 'auto', 'important');
+    st.setProperty('bottom', 'auto', 'important');
+    st.setProperty('width', `${w}px`, 'important');
+    st.setProperty('height', `${h}px`, 'important');
+    st.setProperty('left', `${left}px`, 'important');
+    st.setProperty('top', `${top}px`, 'important');
+    st.setProperty('animation-name', getSettings().animationsEnabled ? 'crPopFree' : 'none', 'important');
+}
+
 function applyPanelLayout({ recenter = false } = {}) {
     const $p = $('#cr_floating_panel');
     if (!$p.length) return;
     const s = getSettings(), draggable = isDragEnabledNow();
     $p.toggleClass('is-expanded', s.panelSize === 'expanded');
-    if (!draggable) { $p.removeClass('is-draggable').css({ left: '', top: '', width: '', height: '' }); return; }
+    if (!draggable) {
+        $p.removeClass('is-draggable');
+        positionFixedPanel();
+        return;
+    }
     if (recenter || !$p.hasClass('is-draggable') || !$p[0].style.left) {
-        $p.removeClass('is-draggable').css({ left: '', top: '', width: '', height: '' });
+        $p.addClass('is-draggable');
         if ($p.hasClass('cr-open')) {
-            const r = $p[0].getBoundingClientRect(), w = Math.min(r.width, window.innerWidth - 16), h = Math.min(r.height, window.innerHeight - 16);
-            $p.addClass('is-draggable').css({ left: `${Math.max(8, Math.round((window.innerWidth - w) / 2))}px`, top: `${Math.max(8, Math.round((window.innerHeight - h) / 2))}px`, width: `${Math.round(w)}px`, height: `${Math.round(h)}px` });
-        } else $p.addClass('is-draggable');
-    } else clampPanelInBounds();
+            const vv = window.visualViewport;
+            const vw = vv ? vv.width : window.innerWidth;
+            const vh = vv ? vv.height : window.innerHeight;
+            const expanded = s.panelSize === 'expanded';
+            const w = Math.min(expanded ? 1240 : 940, Math.round(vw * (expanded ? 0.98 : 0.95)));
+            const h = Math.min(expanded ? Math.round(vh * 0.94) : 760, Math.round(vh * 0.88));
+            const st = $p[0].style;
+            st.setProperty('transform', 'none', 'important');
+            st.setProperty('margin', '0', 'important');
+            st.setProperty('right', 'auto', 'important');
+            st.setProperty('bottom', 'auto', 'important');
+            st.setProperty('left', `${Math.max(6, Math.round((vw - w) / 2))}px`, 'important');
+            st.setProperty('top', `${Math.max(6, Math.round((vh - h) / 2))}px`, 'important');
+            st.setProperty('width', `${w}px`, 'important');
+            st.setProperty('height', `${h}px`, 'important');
+        }
+    } else {
+        clampPanelInBounds();
+    }
 }
 
 function clampPanelInBounds() {
@@ -1556,7 +1609,7 @@ function makePanelDraggableAndResizable($panel, $handle) {
 
 function setupFloatingLauncher() {
     if ($('#cr_floating_launcher').length) return;
-    $('body').append(`<div id="cr_floating_launcher" role="button" tabindex="0" aria-label="Character Recaller"><i class="fa-solid fa-users"></i><span id="cr_launcher_badge" class="cr-launcher-badge cr-hidden">0</span><span class="cr-launcher-tooltip">Character Recaller — click to open</span></div><div id="cr_active_list_popover" role="dialog" aria-label="Active Cast & Lore"></div>`);
+    $('html').append(`<div id="cr_floating_launcher" role="button" tabindex="0" aria-label="Character Recaller"><i class="fa-solid fa-users"></i><span id="cr_launcher_badge" class="cr-launcher-badge cr-hidden">0</span><span class="cr-launcher-tooltip">Character Recaller — click to open</span></div><div id="cr_active_list_popover" role="dialog" aria-label="Active Cast & Lore"></div>`);
     const $btn = $('#cr_floating_launcher');
     let pd = false, dr = false, lp = false, pt = null, sx = 0, sy = 0, ox = 0, oy = 0;
     $btn.on('contextmenu', e => { e.preventDefault(); clearTimeout(pt); pt = null; if (!lp) openActiveListPopover(); });
@@ -1583,8 +1636,10 @@ function setupFloatingLauncher() {
     $btn.on('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleRecallerPanel(); } });
     $('#cr_active_list_popover').on('click', '#cr_active_list_close', closeActiveListPopover);
     applyFloatingButtonVisibility();
-    const onVp = () => { applyFloatingButtonPosition(); applyPanelLayout(); clampPanelInBounds(); };
-    $(window).on('resize', onVp); window.visualViewport?.addEventListener('resize', onVp);
+    const onVp = () => { applyFloatingButtonPosition(); applyPanelLayout(); clampPanelInBounds(); positionFixedPanel(); };
+    $(window).on('resize', onVp);
+    window.visualViewport?.addEventListener('resize', onVp);
+    window.visualViewport?.addEventListener('scroll', positionFixedPanel);
 }
 
 function buildMacrosModalHtml() {
@@ -1600,7 +1655,7 @@ function ensureUI() {
     setupFloatingLauncher();
     if ($('#cr_floating_panel').length) return;
     const handles = ['n', 's', 'e', 'w', 'nw', 'ne', 'sw', 'se'].map(d => `<div class="cr-resize-handle cr-resize-${d}" data-dir="${d}"></div>`).join('');
-    $('body').append(`
+    $('html').append(`
         <div id="cr_floating_panel" role="dialog" aria-label="Character Recaller">${handles}
             <div id="cr_header" class="cr-header"><div class="cr-title-wrap"><i class="fa-solid fa-users cr-title-icon"></i><span class="cr-title">Character Recaller</span><span class="cr-version-badge">v2.5</span></div><div class="cr-header-actions"><button type="button" id="cr_theme_toggle_btn" class="cr-icon-btn" title="Settings & Theme"><i class="fa-solid fa-gear"></i></button><button type="button" id="cr_close_btn" class="cr-icon-btn cr-close-btn">✕</button></div></div>
             <div id="cr_tabs" class="cr-tabs"></div>
